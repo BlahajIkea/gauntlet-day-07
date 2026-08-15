@@ -9,9 +9,14 @@ void Inventory::add(const std::string& item)
 
 void Inventory::remove(const std::string& item) {
     
-    
-    std::string target = item;
-    
+    for(auto i = m_heldItems.begin(); i != m_heldItems.end(); ) 
+    {
+       if(*i == item)
+        m_heldItems.erase(i);
+        else {
+            i++;
+        }
+    }
 }
     
 bool Inventory::has(const std::string& item) const {
