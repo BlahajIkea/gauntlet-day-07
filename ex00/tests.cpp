@@ -17,3 +17,13 @@ TEST_CASE("finds an added item and rejects a missing one") {
     CHECK(inv.has("shovel"));
     CHECK_FALSE(inv.has("plank"));
 }
+
+TEST_CASE("removing an item drops the count and has() stops finding it") {
+    Inventory inv;
+
+    inv.add("sword");
+    inv.add("potion");
+    inv.remove("sword");
+    CHECK(inv.count() == 1);
+    CHECK(inv.has("sword") == false);
+}
