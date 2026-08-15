@@ -25,7 +25,7 @@ bool Inventory::has(const std::string& item) const {
 
     for (std::string hello : m_heldItems) {
     if(target == hello)
-        return true;
+        return false;
     }
     return false;
 }
