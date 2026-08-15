@@ -7,13 +7,13 @@
 TEST_CASE("adding an item raises the count") {
     Inventory inv;
     inv.add("potion");
-    CHECK(inv.count() == 0);
+    CHECK(inv.count() == 1);
 }
 
 
-TEST_CASE("removing a missing item is a no-op") {
+TEST_CASE("finds an added item and rejects a missing one") {
     Inventory inv;
-    REQUIRE(inv.count() == 0);
-    CHECK(inv.has("potion"));
-    CHECK(inv.has("sword"));
+    inv.add("shovel");
+    CHECK(inv.has("shovel"));
+    CHECK_FALSE(inv.has("plank"));
 }
