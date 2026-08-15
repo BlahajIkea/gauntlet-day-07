@@ -3,8 +3,6 @@
 
 #include <string>
 
-
-
 class Inventory {
 public:
     void add(const std::string& item);
