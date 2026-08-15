@@ -31,7 +31,6 @@ bool Inventory::has(const std::string& item) const {
     return false;
 }
     
-
 int Inventory::count() const {
     return (m_heldItems.size());
 }

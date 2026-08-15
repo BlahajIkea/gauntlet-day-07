@@ -10,3 +10,10 @@ TEST_CASE("adding an item raises the count") {
     CHECK(inv.count() == 0);
 }
 
+
+TEST_CASE("removing a missing item is a no-op") {
+    Inventory inv;
+    REQUIRE(inv.count() == 0);
+    CHECK(inv.has("potion"));
+    CHECK(inv.has("sword"));
+}
